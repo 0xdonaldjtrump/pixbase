@@ -1,0 +1,34 @@
+{
+  "name": "pixbase",
+  "version": "1.0.0",
+  "description": "Photo NFTs stored 100% on-chain on Base \u2013 ERC-721 + SSTORE2, built-in marketplace, likes, comments, tips. React + wagmi app.",
+  "scripts": {
+    "build": "hardhat build && node scripts/export.mjs",
+    "test": "hardhat test",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "verify": "hardhat verify --network base 0x70D247491c5affA15756c2179642351C22cfD41f 0x89c078659AAbB231DA92aFc4C8506ea1c52206d1"
+  },
+  "keywords": [
+    "base",
+    "nft",
+    "onchain",
+    "erc721",
+    "sstore2",
+    "photo",
+    "hardhat",
+    "viem",
+    "wagmi"
+  ],
+  "author": "0xdonaldjtrump",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@openzeppelin/contracts": "5.6.1",
+    "hardhat": "^3.23.0",
+    "solc": "0.8.28",
+    "viem": "^2.58.8"
+  },
+  "private": true
+}
