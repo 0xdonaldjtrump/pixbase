@@ -107,6 +107,8 @@ export function friendly(e: unknown): string {
 }
 
 /* ---------- transactions ---------- */
+/** Base Builder Code (ERC-8021) bc_vn7p3dgi: appended to every transaction for attribution on base.dev */
+const DATA_SUFFIX = "0x62635f766e3770336467690b0080218021802180218021802180218021" as const;
 export function useTx() {
   const { isConnected, chainId } = useConnection();
   const { switchChainAsync } = useSwitchChain();
@@ -135,7 +137,7 @@ export function useTx() {
       try {
         await ensure();
         toast("Confirm in your wallet…");
-        const hash = await writeContractAsync({ address: CA, abi: ABI, functionName: functionName as never, args: args as never, value, gas, chainId: NET.id } as never);
+        const hash = await writeContractAsync({ address: CA, abi: ABI, functionName: functionName as never, args: args as never, value, gas, chainId: NET.id, dataSuffix: DATA_SUFFIX } as never);
         return await finish(hash, okText);
       } catch (e) {
         toast(friendly(e), "err");
@@ -153,7 +155,7 @@ export function useTx() {
       try {
         await ensure();
         toast("Confirm in your wallet…");
-        const hash = await sendTransactionAsync({ to, data, gas, chainId: NET.id });
+        const hash = await sendTransactionAsync({ to, data, gas, chainId: NET.id, dataSuffix: DATA_SUFFIX } as never);
         return await finish(hash, okText);
       } catch (e) {
         toast(friendly(e), "err");
